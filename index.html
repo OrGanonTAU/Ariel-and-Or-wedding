@@ -172,7 +172,7 @@
     color: var(--gold-light); border-radius: 999px; padding: 6px 13px; font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 1px; cursor: pointer; }
   .tabs { position: sticky; top: 10px; z-index: 20; display: flex; gap: 4px; max-width: 460px; margin: 0 auto 22px; padding: 5px; border-radius: 999px;
     background: rgba(20,12,28,.8); border: 1px solid rgba(212,175,106,.35); backdrop-filter: blur(6px); }
-  .tabs button { flex: 1; border: 0; background: none; color: var(--gold-light); font-family: inherit; font-size: 15px; padding: 9px 6px; border-radius: 999px; cursor: pointer; }
+  .tabs button { flex: 1; border: 0; background: none; color: var(--gold-light); font-family: inherit; font-size: 14px; padding: 9px 4px; white-space: nowrap; border-radius: 999px; cursor: pointer; }
   .tabs button.active { background: linear-gradient(115deg, #a8813c, #f6e3ad 45%, #c99b4f 70%, #e9cf8c); color: #2b1a10; }
   .panel { display: none; } .panel.active { display: block; animation: fadeIn .5s ease both; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -218,6 +218,19 @@
     border: 1px solid rgba(212,175,106,.4); background: rgba(255,255,255,.06); color: var(--ivory); }
   form textarea::placeholder { color: rgba(251,246,236,.45); }
   .choice { display: flex; gap: 10px; }
+  .quote { margin: 0 auto 18px; max-width: 360px; font-style: italic; color: #6d5a66; }
+  .quote p { margin: 0; font-size: 16px; line-height: 1.75; }
+  .quote cite { display: block; margin-top: 6px; font-size: 13px; font-style: normal; color: var(--gold-deep); letter-spacing: .3px; }
+  [dir=ltr] .quote p { font-family: 'Cormorant Garamond', serif; font-size: 17px; }
+  .ball-note { margin: 18px auto 0; max-width: 340px; font-size: 15px; color: #5f5160; line-height: 1.6; }
+  .ball-note a { color: var(--wine); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .dress { line-height: 1.75; }
+  .dress h3 { color: var(--gold-light); font-weight: 400; font-size: 20px; margin: 20px 0 6px; }
+  .dress p { margin: 0 0 10px; } .dress .lead { text-align: center; font-size: 18px; }
+  .dress ul { padding: 0; margin: 0; list-style: none; } .dress li { margin: 6px 0; }
+  .bus-counts { display: flex; gap: 10px; } .bus-counts > div { flex: 1; }
+  .bus-group { margin: 14px 0 0; font-size: 15px; line-height: 1.6; }
+  .btn.wa { margin-top: 8px; background: #1f7a4d; color: #fff; border-color: #1f7a4d; }
   .choice button { flex: 1; padding: 12px; border-radius: 10px; font-size: 16px; cursor: pointer; font-family: inherit;
     border: 1px solid rgba(212,175,106,.45); background: transparent; color: var(--ivory); }
   .choice button.selected { background: rgba(212,175,106,.2); border-color: var(--gold); color: var(--gold-light); }
@@ -327,6 +340,7 @@
     <nav class="tabs" id="tabs">
       <button data-tab="invitation" class="active" data-i18n="tabInvite">ההזמנה</button>
       <button data-tab="rsvp" data-i18n="tabRsvp">אישור הגעה</button>
+      <button data-tab="dress" data-i18n="tabDress">קוד לבוש</button>
       <button data-tab="arrival" data-i18n="tabArrival">הגעה לאירוע</button>
     </nav>
 
@@ -335,9 +349,10 @@
         <div class="frame"></div>
         <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
         <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+        <blockquote class="quote"><p data-i18n-html="quote">״וכאן מצאתי את אשר כלל לא ביקשתי, ומשמצאתי – אנצור אותו לעד.<br>כי יקר הוא מכל זהב וכסף, ומעבר לכל אבני החן.״</p><cite data-i18n="quoteSrc">— מתוך ״הסילמריליון״, ג׳.ר.ר. טולקין</cite></blockquote>
         <svg class="mask-art" viewBox="-110 -70 220 120"><use href="#mask" x="-110" y="-70" width="220" height="120"/></svg>
         <p class="eyebrow">A MASQUERADE BALL</p>
-        <p class="opening" data-i18n-html="opening">בשמחה ובהתרגשות<br>אנו מתכבדים להזמינכם<br>לנשף המסכות לכבוד חתונתנו</p>
+        <p class="opening" data-i18n-html="opening">אנחנו מתכבדים להזמינכם<br>לחתונתנו</p>
         <h1 class="names"><span data-i18n="groom">אריאל ברלינגר</span><span class="amp">&amp;</span><span data-i18n="bride">אור גנון</span></h1>
         <p class="script-names">Ariel &amp; Or</p>
         <svg class="ornament" viewBox="0 0 200 20"><use href="#ornament"/></svg>
@@ -347,6 +362,7 @@
           <div><strong>19:00</strong><span data-i18n="reception">קבלת פנים</span></div>
           <div><strong>20:00</strong><span data-i18n="chuppah">חופה וקידושין</span></div>
         </div>
+        <p class="ball-note"><span data-i18n="ballNote">🎭 בחתונה ייערך נשף מסכות! לפרטים נוספים, ראו את</span> <a href="#dress" data-goto="dress" data-i18n="ballLink">קוד הלבוש</a></p>
         <p class="venue" data-i18n="venue">אולמי סיאל · כינורות</p>
         <p class="address" data-i18n="address">חלוצי התעשייה 36, מפרץ חיפה</p>
         <svg class="ornament" viewBox="0 0 200 20"><use href="#ornament"/></svg>
@@ -377,12 +393,33 @@
             <input type="number" id="count" min="1" value="1" inputmode="numeric">
             <label for="dietary" data-i18n="q3">הגבלות תזונתיות (לא חובה)</label>
             <textarea id="dietary" rows="2" data-i18n-ph="q3ph"></textarea>
+            <label data-i18n="qBus">האם תרצו הסעה מתל אביב?</label>
+            <div class="choice bus">
+              <button type="button" data-bus="yes" data-i18n="busYes">כן</button>
+              <button type="button" data-bus="no" data-i18n="busNo">לא</button>
+            </div>
+            <div id="busFields" class="hidden">
+              <div class="bus-counts">
+                <div><label for="busTo" data-i18n="qBusTo">כמה מקומות בהסעה הלוך?</label><input type="number" id="busTo" min="0" value="1" inputmode="numeric"></div>
+                <div><label for="busBack" data-i18n="qBusBack">כמה מקומות בהסעה חזור?</label><input type="number" id="busBack" min="0" value="1" inputmode="numeric"></div>
+              </div>
+              <p class="bus-group"><span data-i18n="busGroup">🚌 פרטים ועדכונים על ההסעות יישלחו בקבוצת הוואטסאפ:</span>
+                <a class="btn wa" href="https://chat.whatsapp.com/DFiT1PXUmU4F9AYb6kqsu1" target="_blank" rel="noopener" data-i18n="busJoin">הצטרפות לקבוצה</a></p>
+            </div>
           </div>
           <label for="notes" data-i18n="q4">רוצים להגיד לנו משהו? (לא חובה)</label>
           <textarea id="notes" rows="2"></textarea>
           <button type="submit" id="submit" disabled data-i18n="send">שליחה</button>
         </form>
         <p class="msg hidden" id="done"></p>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-dress">
+      <div class="rsvp dress">
+        <h2 data-i18n="tabDress">קוד לבוש</h2>
+        <p class="sub" data-i18n="dressSub">Dress code</p>
+        <div data-i18n-html="dressBody"></div>
       </div>
     </section>
 
@@ -495,7 +532,13 @@
   const T = {
     he: {
       hint: 'לחצו על המעטפה לפתיחת ההזמנה', tabInvite: 'ההזמנה', tabRsvp: 'אישור הגעה', tabArrival: 'הגעה לאירוע',
-      opening: 'בשמחה ובהתרגשות<br>אנו מתכבדים להזמינכם<br>לנשף המסכות לכבוד חתונתנו',
+      opening: 'אנחנו מתכבדים להזמינכם<br>לחתונתנו',
+      quote: '״וכאן מצאתי את אשר כלל לא ביקשתי, ומשמצאתי – אנצור אותו לעד.<br>כי יקר הוא מכל זהב וכסף, ומעבר לכל אבני החן.״',
+      quoteSrc: '— מתוך ״הסילמריליון״, ג׳.ר.ר. טולקין',
+      ballNote: '🎭 בחתונה ייערך נשף מסכות! לפרטים נוספים, ראו את', ballLink: 'קוד הלבוש', tabDress: 'קוד לבוש', dressSub: 'Dress code',
+      dressBody: '<p class="lead">החתונה שלנו נופלת ממש אחרי פורים, ולכן הערב יתקיים כנשף מסכות חגיגי!</p><h3>מה לובשים?</h3><p><b>מה שמשמח אתכם!</b><br>השמלה שיושבת לך בארון, ואף פעם לא היה לך אירוע חגיגי מספיק ללבוש אותה? הטוקסידו שתמיד חלמת עליו? - הגיע זמנם! אין דבר כזה מוגזם מדי!</p><p>אפשר להגיע בלבוש ערב, בלבוש חגיגי, עם מסכה, אביזרים, תחפושת פורים, או כל מה שעולה לכם בדמיון (ולא יגרום למשטרה לעצור אתכם בדרך 😉).</p><h3>כדאי לדעת</h3><ul><li>🎨 הגיעו מוקדם: ציירת תצייר את האורחים בתחפושות, ושווה להספיק לפני החופה.</li><li>👟 מוזמנים להביא בגדים ונעליים נוחים להחלפה לריקודים.</li></ul>',
+      qBus: 'האם תרצו הסעה מתל אביב?', busYes: 'כן', busNo: 'לא', qBusTo: 'כמה מקומות בהסעה הלוך?', qBusBack: 'כמה מקומות בהסעה חזור?',
+      busGroup: '🚌 פרטים ועדכונים על ההסעות יישלחו בקבוצת הוואטסאפ:', busJoin: 'הצטרפות לקבוצה',
       bride: 'אור גנון', groom: 'אריאל ברלינגר', date: 'יום ראשון, 28 במרץ 2027', hebdate: 'י״ט באדר ב׳ תשפ״ז',
       reception: 'קבלת פנים', chuppah: 'חופה וקידושין', venue: 'אולמי סיאל · כינורות', address: 'חלוצי התעשייה 36, מפרץ חיפה',
       brideParents: 'הורי הכלה', brideParentsNames: 'רינה גנון ועדי בן ארי', groomParents: 'הורי החתן', groomParentsNames: 'דוד ובתיה ברלינגר',
@@ -511,7 +554,13 @@
     },
     en: {
       hint: 'Tap the envelope to open', tabInvite: 'Invitation', tabRsvp: 'RSVP', tabArrival: 'Getting there',
-      opening: 'With great joy<br>we invite you to the masquerade ball<br>celebrating our wedding',
+      opening: 'We are honored to invite you<br>to our wedding',
+      quote: '\u201cAnd here I have found what I sought not indeed, but finding I would possess for ever. For it is above all gold and silver, and beyond all jewels.\u201d',
+      quoteSrc: '— The Silmarillion, J.R.R. Tolkien',
+      ballNote: '🎭 The wedding will be a masquerade ball! For details, see the', ballLink: 'dress code', tabDress: 'Dress code', dressSub: 'A masquerade ball',
+      dressBody: '<p class="lead">Our wedding falls right after Purim, so the evening will be a festive masquerade ball!</p><h3>What to wear?</h3><p><b>Whatever makes you happy!</b><br>That dress waiting in your closet for an occasion festive enough? The tuxedo you\u2019ve always dreamed of? Their time has come! There\u2019s no such thing as too much!</p><p>Come in evening wear, festive attire, with a mask, accessories, a Purim costume, or anything your imagination comes up with (as long as the police don\u2019t stop you on the way 😉).</p><h3>Good to know</h3><ul><li>🎨 Come early: a painter will be sketching the guests in their costumes, and you\u2019ll want to catch her before the chuppah.</li><li>👟 Feel free to bring comfortable clothes and shoes to change into for the dancing.</li></ul>',
+      qBus: 'Would you like a shuttle from Tel Aviv?', busYes: 'Yes', busNo: 'No', qBusTo: 'Seats on the shuttle there?', qBusBack: 'Seats on the shuttle back?',
+      busGroup: '🚌 Shuttle details and updates will be shared in the WhatsApp group:', busJoin: 'Join the group',
       bride: 'Or Ganon', groom: 'Ariel Berlinger', date: 'Sunday, March 28, 2027', hebdate: '19 Adar II 5787',
       reception: 'Reception', chuppah: 'Chuppah', venue: 'Ciel Halls · Kinorot', address: '36 Halutzei HaTaasiya St., Haifa Bay',
       brideParents: 'Parents of the bride', brideParentsNames: 'Rina Ganon & Adi Ben Ari', groomParents: 'Parents of the groom', groomParentsNames: 'David & Batya Berlinger',
@@ -550,7 +599,7 @@
     $('tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
-  document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.goto)));
+  document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); showTab(b.dataset.goto); }));
 
   // ---- arrival map: entrance + two parking lots, each opens Waze or Google Maps ----
   const PLACES = [
@@ -575,101 +624,4 @@
     }
     $('sealSvg').innerHTML = `
       <defs><radialGradient id="wx" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="${hi}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></radialGradient>
-            <radialGradient id="wxi" cx=".6" cy=".7" r=".7"><stop offset="0" stop-color="${hi}" stop-opacity="0"/><stop offset="1" stop-color="${lo}" stop-opacity=".5"/></radialGradient></defs>
-      <path d="${d}Z" fill="url(#wx)" filter="url(#waxTex)"/>
-      <circle cx="50" cy="50" r="33" fill="url(#wx)"/><circle cx="50" cy="50" r="33" fill="url(#wxi)"/>
-      <circle cx="50" cy="50" r="33.5" fill="none" stroke="${lo}" stroke-opacity=".55" stroke-width="2.2"/>
-      <circle cx="49.2" cy="49.2" r="34.6" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1"/>
-      <circle cx="50" cy="50" r="28" fill="none" stroke="${mono}" stroke-width=".8" stroke-dasharray="1 2.2" opacity=".8"/>
-      <text x="50" y="61" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="32" fill="${mono}" filter="url(#emboss)">AO</text>
-      <ellipse cx="33" cy="26" rx="13" ry="5" fill="#fff" opacity=".25" transform="rotate(-35 33 26)"/>`;
-  })();
-
-  // ---- candle bokeh and drifting gold dust ----
-  for (let i = 0; i < 14; i++) {
-    const b = document.createElement('i'); const s = rand(40, 160);
-    b.style.cssText = `width:${s}px;height:${s}px;left:${rand(-5, 95)}vw;top:${rand(-5, 95)}vh`;
-    b.style.setProperty('--b', rand(6, 18) + 'px'); b.style.setProperty('--d', rand(3, 7) + 's'); b.style.setProperty('--delay', rand(0, 4) + 's');
-    $('bokeh').appendChild(b);
-  }
-  for (let i = 0; i < 45; i++) {
-    const d = document.createElement('i');
-    d.style.left = rand(0, 100) + 'vw'; d.style.top = rand(40, 110) + 'vh';
-    d.style.setProperty('--s', rand(1.5, 3.5) + 'px'); d.style.setProperty('--d', rand(8, 16) + 's');
-    d.style.setProperty('--delay', rand(-16, 0) + 's'); d.style.setProperty('--x', rand(-8, 8) + 'vw');
-    $('dust').appendChild(d);
-  }
-
-  // ---- envelope follows the pointer slightly (feels like a real object) ----
-  const tilt = $('tilt');
-  window.addEventListener('pointermove', e => {
-    if (document.body.classList.contains('opened')) return;
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    tilt.style.transform = `rotateY(${x * -10}deg) rotateX(${y * 8}deg)`;
-  });
-
-  // ---- opening sequence ----
-  $('envelope').addEventListener('click', () => {
-    if (document.body.classList.contains('opened')) return;
-    const at = (ms, fn) => setTimeout(fn, ms);
-    document.body.classList.add('opened'); tilt.style.transform = '';
-    $('seal').classList.add('crack'); $('hint').classList.add('hidden');
-    at(450, () => $('flap').classList.add('open'));
-    at(1100, () => $('flap').classList.add('behind'));
-    at(1250, () => $('peek').classList.add('out'));
-    at(2700, () => $('envelope').classList.add('leave'));
-    at(3500, () => {
-      $('scene').classList.add('hidden');
-      document.body.classList.remove('locked');
-      $('invite').classList.add('show');
-      window.scrollTo(0, 0);
-    });
-  });
-
-  // ---- RSVP ----
-  let rsvpState = 'loading';
-  function renderGreeting() {
-    const g = $('greeting');
-    if (rsvpState === 'found') g.textContent = t('hello')(guestName);
-    else if (rsvpState === 'done') return;
-    else g.textContent = t({ loading: 'loading', nolink: 'noLink', notfound: 'notFound', error: 'loadErr', senderr: 'sendErr' }[rsvpState]);
-    if (rsvpState === 'done-yes' || rsvpState === 'done-no') return;
-  }
-  async function loadGuest() {
-    if (!guestId) { rsvpState = 'nolink'; renderGreeting(); return; }
-    try {
-      const data = await (await fetch(API_URL + '?id=' + encodeURIComponent(guestId))).json();
-      if (!data.found) { rsvpState = 'notfound'; renderGreeting(); return; }
-      guestName = data.name; rsvpState = 'found'; renderGreeting();
-      $('form').classList.remove('hidden');
-    } catch (err) { rsvpState = 'error'; renderGreeting(); }
-  }
-  document.querySelectorAll('.choice button').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelectorAll('.choice button').forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected'); attending = btn.dataset.value;
-    $('yesFields').classList.toggle('hidden', attending !== 'yes'); $('submit').disabled = false;
-  }));
-  $('form').addEventListener('submit', async e => {
-    e.preventDefault(); $('submit').disabled = true; $('submit').textContent = t('sending');
-    const payload = { id: guestId, attending, count: attending === 'yes' ? Number($('count').value) : 0,
-      dietary: attending === 'yes' ? $('dietary').value.trim() : '', notes: $('notes').value.trim() };
-    try {
-      // text/plain avoids a CORS preflight request, which Apps Script does not support
-      const data = await (await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })).json();
-      if (!data.ok) throw new Error(data.error);
-      $('form').classList.add('hidden'); $('greeting').classList.add('hidden');
-      $('done').setAttribute('data-i18n', attending === 'yes' ? 'thanksYes' : 'thanksNo');
-      $('done').textContent = t(attending === 'yes' ? 'thanksYes' : 'thanksNo'); $('done').classList.remove('hidden');
-    } catch (err) {
-      $('submit').disabled = false; $('submit').textContent = t('send'); rsvpState = 'senderr'; renderGreeting();
-    }
-  });
-
-  // language: ?lang=en in the link, otherwise the guest's last choice, otherwise Hebrew
-  let startLang = params.get('lang');
-  if (!startLang) { try { startLang = localStorage.getItem('lang'); } catch (e) {} }
-  setLang(startLang === 'en' ? 'en' : 'he');
-  loadGuest();
-</script>
-</body>
-</html>
+            <radialGradient id="wxi" cx=".6" cy=
