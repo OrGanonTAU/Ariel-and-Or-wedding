@@ -624,4 +624,109 @@
     }
     $('sealSvg').innerHTML = `
       <defs><radialGradient id="wx" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="${hi}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></radialGradient>
-            <radialGradient id="wxi" cx=".6" cy=
+            <radialGradient id="wxi" cx=".6" cy=".7" r=".7"><stop offset="0" stop-color="${hi}" stop-opacity="0"/><stop offset="1" stop-color="${lo}" stop-opacity=".5"/></radialGradient></defs>
+      <path d="${d}Z" fill="url(#wx)" filter="url(#waxTex)"/>
+      <circle cx="50" cy="50" r="33" fill="url(#wx)"/><circle cx="50" cy="50" r="33" fill="url(#wxi)"/>
+      <circle cx="50" cy="50" r="33.5" fill="none" stroke="${lo}" stroke-opacity=".55" stroke-width="2.2"/>
+      <circle cx="49.2" cy="49.2" r="34.6" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1"/>
+      <circle cx="50" cy="50" r="28" fill="none" stroke="${mono}" stroke-width=".8" stroke-dasharray="1 2.2" opacity=".8"/>
+      <text x="50" y="61" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="32" fill="${mono}" filter="url(#emboss)">AO</text>
+      <ellipse cx="33" cy="26" rx="13" ry="5" fill="#fff" opacity=".25" transform="rotate(-35 33 26)"/>`;
+  })();
+
+  // ---- candle bokeh and drifting gold dust ----
+  for (let i = 0; i < 14; i++) {
+    const b = document.createElement('i'); const s = rand(40, 160);
+    b.style.cssText = `width:${s}px;height:${s}px;left:${rand(-5, 95)}vw;top:${rand(-5, 95)}vh`;
+    b.style.setProperty('--b', rand(6, 18) + 'px'); b.style.setProperty('--d', rand(3, 7) + 's'); b.style.setProperty('--delay', rand(0, 4) + 's');
+    $('bokeh').appendChild(b);
+  }
+  for (let i = 0; i < 45; i++) {
+    const d = document.createElement('i');
+    d.style.left = rand(0, 100) + 'vw'; d.style.top = rand(40, 110) + 'vh';
+    d.style.setProperty('--s', rand(1.5, 3.5) + 'px'); d.style.setProperty('--d', rand(8, 16) + 's');
+    d.style.setProperty('--delay', rand(-16, 0) + 's'); d.style.setProperty('--x', rand(-8, 8) + 'vw');
+    $('dust').appendChild(d);
+  }
+
+  // ---- envelope follows the pointer slightly (feels like a real object) ----
+  const tilt = $('tilt');
+  window.addEventListener('pointermove', e => {
+    if (document.body.classList.contains('opened')) return;
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    tilt.style.transform = `rotateY(${x * -10}deg) rotateX(${y * 8}deg)`;
+  });
+
+  // ---- opening sequence ----
+  $('envelope').addEventListener('click', () => {
+    if (document.body.classList.contains('opened')) return;
+    const at = (ms, fn) => setTimeout(fn, ms);
+    document.body.classList.add('opened'); tilt.style.transform = '';
+    $('seal').classList.add('crack'); $('hint').classList.add('hidden');
+    at(450, () => $('flap').classList.add('open'));
+    at(1100, () => $('flap').classList.add('behind'));
+    at(1250, () => $('peek').classList.add('out'));
+    at(2700, () => $('envelope').classList.add('leave'));
+    at(3500, () => {
+      $('scene').classList.add('hidden');
+      document.body.classList.remove('locked');
+      $('invite').classList.add('show');
+      window.scrollTo(0, 0);
+    });
+  });
+
+  // ---- RSVP ----
+  let rsvpState = 'loading';
+  function renderGreeting() {
+    const g = $('greeting');
+    if (rsvpState === 'found') g.textContent = t('hello')(guestName);
+    else if (rsvpState === 'done') return;
+    else g.textContent = t({ loading: 'loading', nolink: 'noLink', notfound: 'notFound', error: 'loadErr', senderr: 'sendErr' }[rsvpState]);
+    if (rsvpState === 'done-yes' || rsvpState === 'done-no') return;
+  }
+  async function loadGuest() {
+    if (!guestId) { rsvpState = 'nolink'; renderGreeting(); return; }
+    try {
+      const data = await (await fetch(API_URL + '?id=' + encodeURIComponent(guestId))).json();
+      if (!data.found) { rsvpState = 'notfound'; renderGreeting(); return; }
+      guestName = data.name; rsvpState = 'found'; renderGreeting();
+      $('form').classList.remove('hidden');
+    } catch (err) { rsvpState = 'error'; renderGreeting(); }
+  }
+  let bus = null;
+  document.querySelectorAll('.choice.bus button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.choice.bus button').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected'); bus = btn.dataset.bus;
+    $('busFields').classList.toggle('hidden', bus !== 'yes');
+  }));
+  document.querySelectorAll('.choice:not(.bus) button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.choice:not(.bus) button').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected'); attending = btn.dataset.value;
+    $('yesFields').classList.toggle('hidden', attending !== 'yes'); $('submit').disabled = false;
+  }));
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault(); $('submit').disabled = true; $('submit').textContent = t('sending');
+    const payload = { id: guestId, attending, count: attending === 'yes' ? Number($('count').value) : 0,
+      dietary: attending === 'yes' ? $('dietary').value.trim() : '', notes: $('notes').value.trim(),
+      busTo: attending === 'yes' && bus === 'yes' ? Number($('busTo').value) : 0,
+      busBack: attending === 'yes' && bus === 'yes' ? Number($('busBack').value) : 0 };
+    try {
+      // text/plain avoids a CORS preflight request, which Apps Script does not support
+      const data = await (await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })).json();
+      if (!data.ok) throw new Error(data.error);
+      $('form').classList.add('hidden'); $('greeting').classList.add('hidden');
+      $('done').setAttribute('data-i18n', attending === 'yes' ? 'thanksYes' : 'thanksNo');
+      $('done').textContent = t(attending === 'yes' ? 'thanksYes' : 'thanksNo'); $('done').classList.remove('hidden');
+    } catch (err) {
+      $('submit').disabled = false; $('submit').textContent = t('send'); rsvpState = 'senderr'; renderGreeting();
+    }
+  });
+
+  // language: ?lang=en in the link, otherwise the guest's last choice, otherwise Hebrew
+  let startLang = params.get('lang');
+  if (!startLang) { try { startLang = localStorage.getItem('lang'); } catch (e) {} }
+  setLang(startLang === 'en' ? 'en' : 'he');
+  loadGuest();
+</script>
+</body>
+</html>
